@@ -123,8 +123,8 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
             )} />
           <Dropdown label="Filter" align="right" width={260}
             trigger={({ open: o, toggle, ref: r }) => (
-              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', extraFilters > 0 && 'is-filtered')} trailing={PreferenceHorizontalIcon} onClick={toggle} aria-expanded={o} aria-haspopup="menu">
-                Filter{extraFilters > 0 && <span className="filter-count">{extraFilters}</span>}
+              <Button ref={r} variant="outline" className={cx('btn--tool', o && 'is-open', extraFilters > 0 && 'is-filtered')} trailing={PreferenceHorizontalIcon} onClick={toggle} aria-label="Filter" aria-expanded={o} aria-haspopup="menu">
+                <span className="filter-label">Filter</span>{extraFilters > 0 && <span className="filter-count">{extraFilters}</span>}
               </Button>
             )}>
             <p className="menu__header t-caption-m muted">Type</p>
