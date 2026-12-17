@@ -92,7 +92,7 @@ export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items
       <div className="upcoming__head">
         <div className="stack">
           <h2 id="upcoming-title" className="t-card-title">Upcoming</h2>
-          <p className="t-body muted">{ok ? `${counts.all} items · next 2 months` : 'Payments and lease decisions'}</p>
+          <p className="t-body muted">{ok ? `${counts.all} items over the next 2 months` : 'Payments and lease decisions'}</p>
         </div>
         <div className="seg" role="tablist" aria-label="Show">
           {([['all', 'All'], ['overdue', 'Overdue'], ['payments', 'Payments'], ['lease', 'Leases']] as [Tab, string][]).map(([id, label]) => (

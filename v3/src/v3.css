@@ -445,6 +445,23 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 .palette .t-caption-m { font-size: 12px; font-weight: 500; letter-spacing: .06em; }
 .t-caption { font-size: 12px; } .icon-circle { width: 32px; height: 32px; border-radius: 50%; background: var(--tile); display: grid; place-items: center; flex: none; }
 
+/* ---------- Version 3: match the Figma frame at 1600px ---------- */
+.soft-pill { padding: 8px 14px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); }
+.chart-card__head .t-body { margin-top: 3px; }
+.legend { padding-top: 14px; margin-bottom: 15px; }
+.legend__item { font-size: 14px; }
+.chart-tip { gap: 5px; padding: 8px 12px 11px; line-height: 17px; margin-bottom: -13px; }
+.chart-tip__title { line-height: 16px; margin-bottom: -1px; }
+.branch { gap: 14px; }
+.date-chip { justify-content: flex-start; padding-top: 6px; }
+.notif__badge { top: 6px; right: 3px; }
+.btn .muted { font-weight: 400; margin-right: 2px; }
+.member__avatar { padding-bottom: 3px; }
+.seg__tab { padding-left: 14.35px; padding-right: 14.35px; }
+.nav__item { padding: 0 18.25px; }
+@container upcoming (max-width: 720px) { .seg__tab { padding-left: 10px; padding-right: 10px; } }
+
+
 @keyframes growUp { from { transform: scaleY(0); opacity: .4; } }
 @keyframes segIn { from { transform: scaleX(0); } }
 @keyframes float { 50% { transform: translateY(-5px); } }

@@ -77,7 +77,7 @@ export function WeekChart({ currency, loading }: { currency: Currency; loading: 
       <div className="chart-card__head">
         <div className="stack">
           <h2 id="week-title" className="t-card-title">Upcoming by week</h2>
-          <p className="t-small muted">Rent and utilities due each week</p>
+          <p className="t-body muted">Rent and utilities due each week</p>
         </div>
         <Dropdown label="Range" align="right" width={180}
           items={[{ id: '4', label: '1 month', selected: range === 4 }, { id: '8', label: '2 months', selected: range === 8 }]}
