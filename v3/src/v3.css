@@ -345,12 +345,15 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
 .upcoming__head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .upcoming__head > .stack { flex: 1; min-width: 200px; gap: 4px; }
 .upcoming__head + .toolbar { margin-top: -6px; }
-/* Tablet: keep the title, tabs and "Open accounting" on one row. */
-@container upcoming (min-width: 600px) and (max-width: 720px) {
-  .upcoming__head { flex-wrap: nowrap; gap: 8px; }
-  .upcoming__head > .stack { flex: 1 1 auto; min-width: max-content; }
-  .upcoming__head > .seg { flex: 0 1 auto; min-width: 0; }
+/* Narrow card: title + "Open accounting" on the first row, the tabs on their own full-width row (no hidden tabs). */
+@container upcoming (max-width: 720px) {
+  .upcoming__head > .stack { flex: 1 1 0; min-width: 0; }
   .upcoming__head > .link { flex: none; }
+  .upcoming__head > .seg { order: 2; flex: 1 1 100%; }
+  .upcoming__head > .seg .seg__tab { flex: 1 1 auto; justify-content: center; }
+}
+@container upcoming (max-width: 400px) {
+  .upcoming__head > .seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: visible; }
 }
 .seg { display: flex; gap: 2px; padding: 4px; border-radius: var(--pill); background: var(--tile); overflow-x: auto; scrollbar-width: none; }
 .seg__tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--pill); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--body); white-space: nowrap; transition: background .15s, color .15s; }

@@ -644,12 +644,6 @@ button.item:active { transform: scale(.99); }
   .kpi__open { margin-left: auto; }
 }
 
-/* very small phones (320–359px): keep the top bar inside the screen */
-@media (max-width: 359px) {
-  .topbar { gap: 6px; }
-  .topbar__logo img { width: 88px; }
-}
-
 /* Side cards when they are narrow (2-up on tablets, phones): keep the whole title visible */
 @media (max-width: 1360px) { .side { container-type: inline-size; } }
 @container (max-width: 380px) {
@@ -662,3 +656,22 @@ button.item:active { transform: scale(.99); }
 
 /* no transitions while the window is being resized */
 .is-resizing *, .is-resizing *::before, .is-resizing *::after { transition: none !important; }
+
+/* Very small phones (under 380px): slimmer top bar so the account photo stays on screen. */
+@media (max-width: 379px) {
+  .topbar { gap: 4px; }
+  .topbar__logo img { width: 96px; }
+}
+/* Tiny phones: the status pill gets its own line so it never collides with the amount. */
+@container upcoming (max-width: 340px) {
+  .tr--row { grid-template-areas: "item item action" "due due amount" "status status status"; }
+  .td--status { justify-self: start; }
+}
+/* Phones: all four tabs stay visible (2 × 2) instead of hiding behind a sideways swipe; filters get a full row each when space is tight. */
+@media (max-width: 480px) {
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; margin: 0; padding: 0 0 0 4px; }
+  .tab { justify-content: center; padding: 0 12px; }
+}
+@media (max-width: 400px) {
+  .filters .dropdown { flex: 1 1 100%; }
+}

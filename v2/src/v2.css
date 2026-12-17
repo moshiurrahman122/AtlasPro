@@ -632,3 +632,10 @@ button.bill:active { transform: none; }
 
 /* no transitions while the window is being resized */
 .is-resizing *, .is-resizing *::before, .is-resizing *::after { transition: none !important; }
+
+/* Very small phones (under 400px): one KPI tile per row so labels and notes never get cut; slimmer top bar. */
+@media (max-width: 399px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .topbar { gap: 6px; }
+  .topbar__logo img { width: 104px; }
+}
