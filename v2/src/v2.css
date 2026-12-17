@@ -329,7 +329,7 @@ button.bill:active { transform: none; }
 .team { display: flex; align-items: center; gap: 12px; padding: 0 0 0 4px; width: 252px; flex: none; border-radius: 14px; }
 .team:hover .avatars > * { transform: translateX(var(--spread, 0)); }
 .avatars { display: flex; }
-.avatars > * { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); object-fit: cover; transition: transform .25s var(--ease); }
+.avatars > * { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; transition: transform .25s var(--ease); }
 .avatars > * + * { margin-left: -8px; }
 .avatars > :nth-child(2) { --spread: 4px; } .avatars > :nth-child(3) { --spread: 8px; }
 .avatars__more { display: grid; place-items: center; background: #8b3fe8; color: var(--inverse); font-size: 14px; line-height: 15px; font-weight: 600; }
@@ -341,7 +341,6 @@ button.bill:active { transform: none; }
 .ask input:focus-visible { box-shadow: none; }
 .orb { width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: var(--inverse); display: grid; place-items: center; flex: none; }
 .orb--lg { width: 40px; height: 40px; }
-.ask .orb { animation: glow 3s ease-in-out infinite; }
 .ask__readings { white-space: nowrap; }
 .ask__send { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--inverse); display: grid; place-items: center; flex: none; transition: transform .15s var(--ease), background .15s; }
 .ask__send:hover { background: #000; transform: translateX(2px); }
