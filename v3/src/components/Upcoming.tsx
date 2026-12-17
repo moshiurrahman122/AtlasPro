@@ -8,7 +8,20 @@ import { useToast } from './Toast';
 type Tab = 'all' | 'overdue' | 'payments' | 'lease';
 type TypeFilter = 'any' | 'electricity' | 'water' | 'rent';
 type WhenFilter = 'any' | 'week' | 'month' | 'later';
-const PAGE = 4;
+// 4 rows when the table sits beside the right-hand column (1200px and up, as in Figma at 1600),
+// so the card bottoms line up. Narrower, the table spans the full width with nothing beside it, so show 6.
+const WIDE = "(min-width: 1200px)";
+function useRowsPerPage() {
+  const get = () => (typeof window === "undefined" || window.matchMedia(WIDE).matches ? 4 : 6);
+  const [n, setN] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const on = () => setN(get());
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return n;
+}
 
 export function statusOf(due: string): { tone: 'danger' | 'warning' | 'neutral'; label: string } {
   const d = daysUntil(due);
@@ -31,6 +44,7 @@ interface Props {
 }
 
 export const Upcoming = forwardRef<HTMLElement, Props>(function Upcoming({ items, setItems, currency, status, onRetry, tab, setTab, branchFilter, setBranchFilter, openBill, clearOpenBill, forceEmpty, onAccounting }, ref) {
+  const PAGE = useRowsPerPage();
   const toast = useToast();
   const [q, setQ] = useState('');
   const [owner, setOwner] = useState('all');
