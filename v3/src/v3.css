@@ -22,7 +22,7 @@
 }
 * { box-sizing: border-box; }
 html { background: linear-gradient(180deg, #f1f3f6 0%, #e2e6ec 100%) fixed; min-height: 100%; }
-body { margin: 0; min-width: 340px; overflow-x: clip; }
+body { margin: 0; min-width: 320px; overflow-x: clip; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
 button:disabled { cursor: not-allowed; }
 a { color: inherit; text-decoration: none; }
@@ -568,7 +568,19 @@ button.date-row:hover, button.member:hover { background: #f8f9fb; }
   .td--due { grid-area: due; } .td--amount { grid-area: amount; } .td--status { grid-area: status; }
   .upcoming__foot > p { flex-basis: 100%; }
 }
+/* Phones: date, amount and status no longer fit on one line, so the status goes under them */
+@container upcoming (max-width: 420px) {
+  .tr--row { grid-template-areas: "item item item action" "due amount . ." "status status status status"; }
+  .td--status { grid-row: 3; justify-self: start; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* no transitions while the window is being resized */
+.is-resizing *, .is-resizing *::before, .is-resizing *::after { transition: none !important; }
+
+/* Narrow screens: the AI question and the KPI footnotes wrap instead of spilling or being cut */
+.ai-card__mid { max-width: 100%; }
+.kpi__foot .truncate { white-space: normal; }
