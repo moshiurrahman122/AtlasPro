@@ -371,8 +371,9 @@ button.bill:active { transform: none; }
 .date-card__note { color: var(--muted); transition: color .25s; }
 .tag { padding: 4px 10px; border-radius: var(--pill); background: var(--surface); color: var(--ink); font-size: 12px; line-height: 13px; font-weight: 500; }
 .tag--strong { font-weight: 600; }
-.date-card.is-highlight, .date-card:not(:has(.btn)):hover { background: var(--blue); color: var(--inverse); }
-.date-card.is-highlight .date-card__note, .date-card:not(:has(.btn)):hover .date-card__note { color: rgb(255 255 255 / .7); }
+/* Every key-date card turns blue only while hovered; none is blue by default. */
+.date-card:hover { background: var(--blue); color: var(--inverse); }
+.date-card:hover .date-card__note { color: rgb(255 255 255 / .7); }
 
 /* ---------- branches to finish ---------- */
 .finish { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
