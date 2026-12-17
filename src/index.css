@@ -526,3 +526,16 @@ button.item:active { transform: scale(.99); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* KPI amount: shrink only when the card is too narrow to fit it (scaled-down screens).
+   At the design width the size stays exactly as designed. */
+.kpi { container-type: inline-size; }
+.kpi .t-kpi { font-size: min(41px, 17cqi); }
+@media (max-width: 960px) { .kpi .t-kpi { font-size: min(34px, 17cqi); } }
+@media (max-width: 760px) { .kpi .t-kpi { font-size: min(38px, 17cqi); } }
+/* Narrow cards: icon and arrow on the first line, title gets the full width below */
+@container (max-width: 230px) {
+  .kpi__head { flex-wrap: wrap; row-gap: 12px; }
+  .kpi__title { order: 3; flex-basis: 100%; }
+  .kpi__open { margin-left: auto; }
+}
