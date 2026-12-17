@@ -82,7 +82,7 @@ export function KpiRow({ loading, currency, leftToPay, openPayments }: { loading
     return () => el.removeEventListener('scroll', onScroll);
   }, []);
   const goTo = (i: number) => { const el = track.current; const c = el?.children[i] as HTMLElement | undefined; if (el && c) el.scrollTo({ left: c.offsetLeft - el.offsetLeft, behavior: 'smooth' }); };
-  const titles = ['Branches', 'Left to pay in December', 'Acquisitions 2026'];
+  const titles = ['Branches', 'Due in December', 'Acquisitions 2026'];
   return (
     <section className="kpi-slider" aria-label="Key figures" aria-roledescription="carousel"
       onKeyDown={(e) => { if (e.key === 'ArrowRight') goTo(Math.min(2, slide + 1)); if (e.key === 'ArrowLeft') goTo(Math.max(0, slide - 1)); }}>
@@ -90,7 +90,7 @@ export function KpiRow({ loading, currency, leftToPay, openPayments }: { loading
       <KpiCard loading={loading} title="Branches" icon={Store01Icon} href="branches"
         value={<span className="t-kpi"><Count to={PORTFOLIO.branches} /></span>}
         meta={<><Pill tone="green">{PORTFOLIO.leased} leased</Pill><span className="t-small muted">{PORTFOLIO.owned} owned</span></>} />
-      <KpiCard loading={loading} title="Left to pay in December" icon={BalanceScaleIcon} href="payments"
+      <KpiCard loading={loading} title="Due in December" icon={BalanceScaleIcon} href="payments"
         value={<span className="t-kpi"><Count to={leftToPay * rate} decimals={2} prefix={SYMBOL[currency]} /></span>}
         meta={<><Pill tone="blue">{openPayments} {openPayments === 1 ? 'payment' : 'payments'}</Pill><span className="t-small muted">due this month</span></>} />
       <KpiCard loading={loading} title="Acquisitions 2026" icon={ChartIncreaseIcon} href="expansion"

@@ -76,7 +76,7 @@ export function TopBar({ readings, onOpenPalette, onOpenAi, onOpenMenu }: { read
         onSelect={(id) => toast.show(id === 'out' ? 'Signing out is disabled in this prototype.' : `Opening ${id}…`)}
         trigger={(p) => (
           <button ref={p.ref} aria-expanded={p['aria-expanded']} aria-haspopup="menu" onClick={p.toggle} className={cx('pillbox', 'user', p.open && 'is-open')}>
-            <Avatar src={photo('designer-account')} initials="DA" tone="peach" />
+            <Avatar src={photo('user')} initials="DA" tone="peach" />
             <span className="user__text"><span className="t-button">Designer Account</span><span className="t-small muted">Editor</span></span>
             <ChevronSpin open={p.open} />
           </button>
@@ -154,11 +154,13 @@ export function Sidebar({ collapsed, onToggle, active, onNavigate, onAsk, mobile
             <span className="t-button">Ask a question</span>
             <kbd className="kbd kbd--inset">⌘J</kbd>
           </button>
-          {['Lease ends and notice dates', 'Payments due and overdue', 'Any other question'].map((q) => (
+          <div className="ask__suggestions">
+            {['Lease ends and notice dates', 'Payments due and overdue', 'Any other question'].map((q) => (
             <button key={q} className="ask__suggestion" onClick={() => onAsk(q === 'Any other question' ? undefined : q)}>
               <span className="dot" aria-hidden="true" /><span className="t-small">{q}</span>
             </button>
           ))}
+          </div>
         </div>
       )}
       <div className="sidebar__foot">

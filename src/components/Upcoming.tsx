@@ -11,7 +11,7 @@ import { Button, Dropdown, Icon, IconButton, Modal, Skeleton, StatusChip, Toolti
 
 type Tab = 'all' | 'overdue' | 'payments' | 'leases';
 type SortKey = 'due' | 'amount';
-const PAGE = 6;
+const PAGE = 7;
 
 const KIND_ICON: Record<ItemKind, { icon: IconSvgElement; tone: string }> = {
   lease_end: { icon: Calendar03Icon, tone: 'orange' },
@@ -196,7 +196,7 @@ export function Upcoming({ items, currency, status, onRetry, forceEmpty, branch,
               <div className={cx('tr', 'tr--row', done && 'is-done')} role="row" key={it.id} style={{ animationDelay: `${i * 40}ms` }}>
                 <div className="td td--item" role="cell">
                   <span className={cx('type-icon', `type-icon--${k.tone}`)}><Icon icon={k.icon} size={18} /></span>
-                  <span className="stack truncate"><span className="t-button">{KIND_LABEL[it.kind]}</span><span className="t-small muted truncate">{it.branch} · {it.city}</span></span>
+                  <span className="stack truncate"><span className="t-button truncate">{KIND_LABEL[it.kind]}</span><span className="t-small muted truncate">{it.branch} · {it.city}</span></span>
                 </div>
                 <div className="td td--due t-body-l" role="cell">{formatDate(it.due)}</div>
                 <div className="td td--status" role="cell"><StatusChip tone={st.tone}>{st.label}</StatusChip></div>

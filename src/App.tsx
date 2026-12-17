@@ -69,8 +69,8 @@ function Home() {
                 onPay={(id) => setState(id, 'paid')} onUndoPay={(id) => { setState(id, 'open'); toast.show('Payment undone.'); }} onReview={(id) => setState(id, 'reviewed')} />
             </div>
             <aside className="col-right" aria-label="Portfolio status">
-              <BranchesToFinish loading={loading} />
               <KeyLeaseDates loading={loading} onOpen={pickBranch} />
+              <BranchesToFinish loading={loading} />
               <Team loading={loading} />
             </aside>
           </div>

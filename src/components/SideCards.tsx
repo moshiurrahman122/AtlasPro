@@ -49,7 +49,7 @@ export function BranchesToFinish({ loading }: { loading: boolean }) {
         <button key={b.name} className="item" onClick={() => toast.show(<>Next step for <b>{b.name}</b>: {b.next.toLowerCase()}.</>)}>
           <BranchPhoto name={b.photo} />
           <span className="stack grow">
-            <span className="row-between"><span className="t-button truncate">{b.name}</span><span className="t-small-strong muted">{b.stepsDone} of {b.stepsTotal}</span></span>
+            <span className="row-between"><span className="t-button truncate">{b.name}</span><span className="t-small-strong muted nowrap">{b.stepsDone} of {b.stepsTotal}</span></span>
             <Steps done={b.stepsDone} total={b.stepsTotal} delay={i * 120} />
             <span className="t-small muted">{b.city} · Next: {b.next}</span>
           </span>
