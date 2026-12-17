@@ -202,7 +202,7 @@ export function LeftToPay({ items, currency, setCurrency, loading, onOpenAccount
                 <span className="t-body-sb">{b.kind === 'water' ? 'Water' : 'Electricity'}</span>
               </span>
               <span className="bill__sp" />
-              <span className="t-body-sb tabular">{b.needsAmount ? 'Amount to enter' : money(b.amount ?? 0, currency)}</span>
+              <span className={cx('t-body-sb tabular', b.needsAmount && 'bill__amount')}>{b.needsAmount ? 'Amount to enter' : money(b.amount ?? 0, currency)}</span>
               <span className="t-caption muted truncate">{shortBranch(b.branch)}</span>
             </button>
           ))}

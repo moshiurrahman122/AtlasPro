@@ -201,7 +201,7 @@ button.pillbox:active { transform: scale(.99); }
 .menu__item.is-selected .menu__radio { box-shadow: inset 0 0 0 5px var(--blue); }
 
 /* ---------- page header ---------- */
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .page-actions { display: flex; gap: 8px; }
 
 /* ---------- KPI tiles ---------- */
@@ -262,6 +262,9 @@ button.bill:hover { box-shadow: var(--shadow-hover), inset 0 0 0 1px var(--line)
 button.bill:active { transform: none; }
 .bill__top { display: flex; align-items: center; gap: 6px; }
 .bill__sp { flex: 1; min-height: 8px; }
+.bill { container-type: inline-size; }
+/* "Amount to enter" stays on one line: it shrinks only when the card is narrower than the design. */
+.bill__amount { white-space: nowrap; font-size: min(14px, 13.5cqi); }
 .bills__empty { grid-column: 1 / -1; padding: 24px 0; text-align: center; }
 
 /* ---------- upcoming ---------- */
@@ -326,7 +329,7 @@ button.bill:active { transform: none; }
 .btn--view { height: 36px; padding: 0 14px; }
 
 /* ---------- team + ask AI ---------- */
-.team-bar { padding: 16px; display: flex; align-items: center; gap: 16px; }
+.team-bar { padding: 14px 16px; display: flex; align-items: center; gap: 16px; }
 .team { display: flex; align-items: center; gap: 12px; padding: 0 0 0 4px; width: 252px; flex: none; border-radius: 14px; }
 .team:hover .avatars > * { transform: translateX(var(--spread, 0)); }
 .avatars { display: flex; }
@@ -492,6 +495,13 @@ button.bill:active { transform: none; }
    Responsive
    ============================================================ */
 /* Big screens: use the room, keep the side column in proportion. */
+/* Small tablets: the filters move under the title so every label shows in full. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .upcoming__head { flex-wrap: wrap; row-gap: 12px; }
+  .upcoming__title { flex-basis: 100%; }
+  .upcoming__tools { flex: 1 1 100%; }
+  .search { flex: 1 1 190px; }
+}
 @media (min-width: 1800px) { :root { --side: clamp(440px, 24vw, 480px); } }
 
 /* Smaller desktops: the top bar stays on one line; spacing tightens to fit. */
@@ -528,7 +538,7 @@ button.bill:active { transform: none; }
 @media (max-width: 900px) {
   .area-overview { grid-template-columns: minmax(0, 1fr); }
   .area-side { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'setup' 'dates' 'finish'; }
-  .team-bar { flex-direction: column; align-items: stretch; }
+  .team-bar { flex-direction: column; align-items: stretch; padding: 16px; }
   .team { width: auto; }
 }
 
