@@ -321,6 +321,12 @@ button.pillbox:active { transform: scale(.99); }
   .tr { min-width: 600px; }
   .tabs, .filters { gap: 6px; }
 }
+/* Tablet: tighten the columns so the whole row fits in the card, no sideways scroll */
+@container upcoming (min-width: 500px) and (max-width: 640px) {
+  .tr { min-width: 0; grid-template-columns: minmax(100px, 1fr) 100px 92px 84px 84px; gap: 10px; padding: 0 12px; }
+  .tr--row .td--due { white-space: nowrap; font-size: 14px; }
+  .td--action .btn { padding: 0 14px; }
+}
 
 /* ---------- side cards ---------- */
 .side { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
