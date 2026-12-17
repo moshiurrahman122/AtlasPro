@@ -118,7 +118,7 @@ button.pillbox:active { transform: scale(.99); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: var(--pill); font-size: 16px; line-height: 18px; font-weight: 500; white-space: nowrap; transition: background .15s, box-shadow .15s, color .15s, transform .1s; }
 .btn--sm { height: 36px; padding: 0 14px; font-size: 14px; }
 .btn--lg { height: 48px; }
-.btn--row { height: 34px; padding: 0 12px; font-size: 14px; }
+.btn--row { height: 34px; padding: 0 13px; font-size: 14px; }
 .btn--chip { height: 36px; padding: 0 14px; font-size: 14px; }
 .date-card .btn--chip { height: 32px; }
 .btn--surface { background: var(--surface); }
@@ -238,7 +238,7 @@ button.pillbox:active { transform: scale(.99); }
 .band__tip-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .t-tip.is-over { color: var(--orange); }
 .months { display: flex; justify-content: space-between; }
-.months__m { width: 30px; height: 16px; display: grid; place-items: center; font-size: 12px; line-height: 13px; color: var(--muted); border-radius: 4px; cursor: default; transition: color .15s; }
+.months__m { width: 30px; height: 16px; display: grid; place-items: start center; font-size: 12px; line-height: 13px; color: var(--muted); border-radius: 4px; cursor: default; transition: color .15s; }
 .months__m.is-progress { color: var(--muted2); }
 .months__m.is-active { color: var(--ink); font-weight: 600; }
 
